@@ -27,7 +27,7 @@ Le JAR sort dans `build/libs/citizenaffiches-1.1.0.jar`. À installer **sur le s
 | `/affiche donner <joueurs> <nombre> <nom ou URL>` | donne des affiches déjà imprimées |
 
 ## Site des affiches (port 30089)
-Le site démarre tout seul avec le serveur : **http://<adresse du serveur>:30089**
+Le site démarre tout seul avec le serveur : **http://mc312.boxtoplay.com:30089**
 - Identifiant : `conseil royal` — Mot de passe : `2007` (modifiables dans la config serveur)
 - Créez un dossier par joueur si vous voulez, glissez-déposez vos images (PNG/JPG, 8 Mo max).
 - Chaque image donne un **code jeu** `site:dossier/image.png` (copié automatiquement) et un lien direct.
@@ -38,8 +38,8 @@ Le site démarre tout seul avec le serveur : **http://<adresse du serveur>:30089
 - En jeu, l'éditeur (clic droit sur une affiche) liste les images du site, marquées `[dossier]`.
 - 5 mauvais mots de passe = blocage 10 minutes pour cette adresse IP.
 
-⚠ Le port **30089** doit être ouvert/attribué chez BoxToPlay. Si les joueurs se connectent via
-un domaine qui ne pointe pas vers la même machine, renseignez `adressePublique` dans la config serveur.
+⚠ Le port **30089** doit être ouvert/attribué chez BoxToPlay. Les jeux des joueurs téléchargent les images
+depuis `adressePublique` (par défaut `mc312.boxtoplay.com`, modifiable dans la config serveur si le serveur change).
 
 ## Ajouter des images (autres façons)
 1. **Dans le mod** : déposer un PNG dans `src/main/resources/assets/citizenaffiches/textures/affiches/`
