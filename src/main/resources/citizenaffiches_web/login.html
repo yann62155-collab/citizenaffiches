@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiches du Royaume — Connexion</title>
+<style>
+  :root { --noir:#14100c; --bois:#2a1a0e; --or:#b8963e; --or-clair:#e2c477; --rouge:#7a1a1a; --parchemin:#e8d9b0; --encre:#28190f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(ellipse at top,#2b1d12,var(--noir) 70%);
+         font-family: Georgia, "Times New Roman", serif; color:var(--encre); }
+  .carte { width:min(380px,92vw); background:var(--parchemin); border:3px solid var(--or); outline:4px solid var(--bois);
+           border-radius:4px; padding:34px 30px 28px; box-shadow:0 20px 60px #000a, inset 0 0 50px #8a5a2a55; text-align:center; }
+  .sceau { position:relative; z-index:1; width:62px; height:62px; margin:-66px auto 10px; border-radius:50%; background:var(--rouge); border:3px solid #4a0d0d;
+           display:grid; place-items:center; color:var(--or-clair); font-size:28px; font-weight:bold; box-shadow:0 4px 12px #0008; }
+  h1 { margin:0 0 4px; font-size:24px; letter-spacing:1px; color:var(--rouge); }
+  p.sous { margin:0 0 22px; font-style:italic; font-size:14px; }
+  label { display:block; text-align:left; font-size:13px; font-weight:bold; margin:12px 0 5px; }
+  input { width:100%; padding:10px 12px; font:inherit; font-size:15px; border:2px solid #8a6a3a; border-radius:3px; background:#f6ecd0; color:var(--encre); }
+  input:focus { outline:none; border-color:var(--rouge); }
+  button { margin-top:22px; width:100%; padding:11px; font:inherit; font-size:16px; font-weight:bold; letter-spacing:1px; cursor:pointer;
+           color:var(--or-clair); background:linear-gradient(#8a2020,var(--rouge)); border:2px solid #3a0a0a; border-radius:3px; }
+  button:hover { filter:brightness(1.15); }
+  .erreur { display:none; margin-top:14px; color:var(--rouge); font-weight:bold; font-size:14px; }
+</style>
+</head>
+<body>
+  <form class="carte" method="post" action="/connexion">
+    <div class="sceau">C</div>
+    <h1>Affiches du Royaume</h1>
+    <p class="sous">Réservé au Conseil royal</p>
+    <label for="id">Identifiant</label>
+    <input id="id" name="identifiant" autocomplete="username" required autofocus>
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" name="motdepasse" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrer</button>
+    <div class="erreur" id="err"></div>
+  </form>
+<script>
+  const e = new URLSearchParams(location.search).get('erreur');
+  if (e) {
+    const el = document.getElementById('err');
+    el.textContent = e === 'bloque' ? 'Trop d\'essais. Réessayez dans 10 minutes.' : 'Identifiant ou mot de passe incorrect.';
+    el.style.display = 'block';
+  }
+</script>
+</body>
+</html>

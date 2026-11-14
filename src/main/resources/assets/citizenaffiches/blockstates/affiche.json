@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "citizenaffiches:block/affiche" },
+    "facing=east":  { "model": "citizenaffiches:block/affiche", "y": 90 },
+    "facing=south": { "model": "citizenaffiches:block/affiche", "y": 180 },
+    "facing=west":  { "model": "citizenaffiches:block/affiche", "y": 270 }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "citizenaffiches:item/affiche" },
+  "overrides": [
+    { "predicate": { "citizenaffiches:imprimee": 1 }, "model": "citizenaffiches:item/affiche_imprimee" }
+  ]
+}
