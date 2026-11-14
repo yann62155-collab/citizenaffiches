@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "citizenaffiches:block/affiche_fond",
+    "fond": "citizenaffiches:block/affiche_fond"
+  },
+  "elements": [
+    {
+      "from": [1, 1, 15],
+      "to": [15, 15, 16],
+      "faces": {
+        "north": { "uv": [1, 1, 15, 15], "texture": "#fond" },
+        "south": { "uv": [1, 1, 15, 15], "texture": "#fond" },
+        "east":  { "uv": [0, 1, 1, 15],  "texture": "#fond" },
+        "west":  { "uv": [15, 1, 16, 15], "texture": "#fond" },
+        "up":    { "uv": [1, 0, 15, 1],  "texture": "#fond" },
+        "down":  { "uv": [1, 15, 15, 16], "texture": "#fond" }
+      }
+    }
+  ]
+}

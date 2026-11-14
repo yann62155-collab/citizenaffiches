@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiches du Royaume</title>
+<style>
+  :root { --noir:#14100c; --bois:#2a1a0e; --bois2:#3a2615; --or:#b8963e; --or-clair:#e2c477; --rouge:#7a1a1a;
+          --parchemin:#e8d9b0; --parchemin2:#d9c79a; --encre:#28190f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#2b1d12,var(--noir) 70%);
+         font-family: Georgia, "Times New Roman", serif; color:var(--parchemin); }
+  header { display:flex; align-items:center; gap:14px; padding:14px 24px; background:var(--bois); border-bottom:3px solid var(--or); }
+  header .sceau { width:40px; height:40px; border-radius:50%; background:var(--rouge); border:2px solid #4a0d0d; display:grid; place-items:center;
+                  color:var(--or-clair); font-weight:bold; font-size:20px; }
+  header h1 { margin:0; font-size:22px; color:var(--or-clair); letter-spacing:1px; flex:1; }
+  header a { color:var(--parchemin); font-size:14px; text-decoration:none; border:1px solid var(--or); padding:6px 12px; border-radius:3px; }
+  header a:hover { background:var(--bois2); }
+  .page { display:grid; grid-template-columns:240px 1fr; gap:20px; padding:20px 24px; max-width:1400px; margin:0 auto; }
+  @media (max-width:760px) { .page { grid-template-columns:1fr; } }
+  aside, main { background:#1d140c; border:2px solid var(--bois2); border-radius:4px; padding:16px; }
+  h2 { margin:0 0 12px; font-size:16px; color:var(--or-clair); text-transform:uppercase; letter-spacing:1px; }
+  .dossiers { list-style:none; margin:0 0 14px; padding:0; }
+  .dossiers li { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; margin-bottom:4px; border-radius:3px;
+                 cursor:pointer; border:1px solid transparent; }
+  .dossiers li:hover { background:var(--bois2); }
+  .dossiers li.actif { background:var(--bois2); border-color:var(--or); color:var(--or-clair); }
+  .dossiers .nb { font-size:12px; opacity:.7; }
+  .nouveau { display:flex; gap:6px; }
+  input[type=text] { flex:1; min-width:0; padding:7px 9px; font:inherit; font-size:14px; background:var(--parchemin); color:var(--encre);
+                     border:2px solid #8a6a3a; border-radius:3px; }
+  button { font:inherit; font-size:14px; cursor:pointer; padding:7px 12px; border-radius:3px; border:1px solid var(--or);
+           background:var(--bois2); color:var(--parchemin); }
+  button:hover { filter:brightness(1.25); }
+  button.rouge { background:var(--rouge); border-color:#3a0a0a; color:var(--or-clair); }
+  .entete { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .entete h2 { margin:0; flex:1; }
+  .depot { border:2px dashed var(--or); border-radius:4px; padding:26px; text-align:center; background:#2a1d1066; margin-bottom:18px;
+           transition:background .15s; cursor:pointer; }
+  .depot.survol { background:#5a3d1a88; }
+  .depot strong { color:var(--or-clair); }
+  .depot small { display:block; margin-top:6px; opacity:.75; }
+  .options { margin-top:10px; font-size:14px; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+  .carte { background:var(--parchemin); color:var(--encre); border:2px solid var(--or); border-radius:3px; overflow:hidden; display:flex; flex-direction:column; }
+  .carte .img { height:200px; background:var(--parchemin2); display:grid; place-items:center; overflow:hidden; }
+  .carte .img img { width:100%; height:100%; object-fit:contain; }
+  .carte .infos { padding:10px; display:flex; flex-direction:column; gap:7px; }
+  .carte .nom { font-weight:bold; word-break:break-all; }
+  .code { font-family: Consolas, monospace; font-size:12px; background:#f6ecd0; border:1px solid #b89a60; padding:5px 6px; border-radius:2px; word-break:break-all; }
+  .carte .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .carte .actions button { font-size:12px; padding:5px 8px; background:var(--bois); }
+  .carte .actions button.rouge { background:var(--rouge); }
+  .vide { opacity:.7; font-style:italic; padding:20px; text-align:center; }
+  .aide { font-size:13px; line-height:1.5; opacity:.85; margin-top:18px; border-top:1px solid var(--bois2); padding-top:12px; }
+  .aide code { color:var(--or-clair); }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--parchemin); color:var(--encre);
+           border:2px solid var(--or); padding:10px 18px; border-radius:3px; font-weight:bold; box-shadow:0 8px 24px #000a;
+           opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; }
+  #toast.visible { opacity:1; }
+  #toast.erreur { background:#f2c9c0; border-color:var(--rouge); }
+  progress { width:100%; height:10px; margin-top:10px; display:none; accent-color:var(--or); }
+</style>
+</head>
+<body>
+<header>
+  <div class="sceau">C</div>
+  <h1>Affiches du Royaume</h1>
+  <a href="/deconnexion">Se déconnecter</a>
+</header>
+
+<div class="page">
+  <aside>
+    <h2>Dossiers</h2>
+    <ul class="dossiers" id="dossiers"></ul>
+    <div class="nouveau">
+      <input type="text" id="nomDossier" placeholder="Nouveau dossier (ex. joueur)" maxlength="48">
+      <button id="creer" title="Créer le dossier">+</button>
+    </div>
+    <div class="aide">
+      Dans le jeu, regardez une affiche puis faites <b>clic droit</b> : les images du site apparaissent dans la liste.<br>
+      Ou tapez <code>/affiche image site:dossier/image.png</code>.<br><br>
+      Le <b>code jeu</b> reste valable même si l'adresse du serveur change.
+    </div>
+  </aside>
+
+  <main>
+    <div class="entete">
+      <h2 id="titre">—</h2>
+      <button class="rouge" id="supprDossier">Supprimer le dossier</button>
+    </div>
+
+    <div class="depot" id="depot">
+      <strong>Déposez vos images ici</strong> ou cliquez pour choisir
+      <small>PNG ou JPG · <span id="max">8</span> Mo max · 4096×4096 max · format portrait conseillé</small>
+      <div class="options" onclick="event.stopPropagation()">
+        <label><input type="checkbox" id="remplacer"> Remplacer une image du même nom (le code ne change pas)</label>
+      </div>
+      <progress id="progres" max="100" value="0"></progress>
+      <input type="file" id="fichier" accept="image/png,image/jpeg" multiple hidden>
+    </div>
+
+    <div class="grille" id="grille"></div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let donnees = { dossiers: [] };
+let courant = localStorage.getItem('affiches_dossier') || 'general';
+
+const $ = id => document.getElementById(id);
+
+function toast(msg, erreur) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'visible' + (erreur ? ' erreur' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.className = '', 2600);
+}
+
+async function api(chemin, corps) {
+  const opts = corps === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Affiches': '1' }, body: JSON.stringify(corps)
+  };
+  const r = await fetch(chemin, opts);
+  if (r.status === 401) { location.href = '/'; throw new Error('session'); }
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.erreur || 'Erreur');
+  return j;
+}
+
+async function charger() {
+  try {
+    donnees = await api('/api/liste');
+    $('max').textContent = donnees.tailleMaxMo;
+    if (!donnees.dossiers.some(d => d.nom === courant)) courant = donnees.dossiers[0]?.nom || 'general';
+    afficher();
+  } catch (e) { if (e.message !== 'session') toast(e.message, true); }
+}
+
+function copier(texte, quoi) {
+  const ok = () => toast(quoi + ' copié !');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texte).then(ok, () => secours());
+  } else secours();
+  function secours() {
+    const ta = document.createElement('textarea');
+    ta.value = texte; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); ok(); } catch { prompt('Copiez :', texte); }
+    ta.remove();
+  }
+}
+
+function el(tag, attrs = {}, ...enfants) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'onclick') e.onclick = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+  }
+  enfants.forEach(c => e.append(c));
+  return e;
+}
+
+function afficher() {
+  localStorage.setItem('affiches_dossier', courant);
+  const ul = $('dossiers');
+  ul.replaceChildren(...donnees.dossiers.map(d => el('li', {
+      class: d.nom === courant ? 'actif' : '',
+      onclick: () => { courant = d.nom; afficher(); }
+    }, el('span', { text: d.nom }), el('span', { class: 'nb', text: d.images.length }))));
+
+  const d = donnees.dossiers.find(x => x.nom === courant) || { nom: courant, images: [] };
+  $('titre').textContent = 'Dossier : ' + d.nom;
+  $('supprDossier').style.display = d.nom === 'general' ? 'none' : '';
+
+  const g = $('grille');
+  if (!d.images.length) {
+    g.replaceChildren(el('div', { class: 'vide', text: 'Aucune image dans ce dossier pour l\'instant.' }));
+    return;
+  }
+  g.replaceChildren(...d.images.map(img => {
+    const lien = location.origin + img.lien;
+    const ko = img.taille ? (img.taille / 1024).toFixed(0) + ' Ko' : '';
+    return el('div', { class: 'carte' },
+      el('div', { class: 'img' }, el('img', { src: img.lien + '?t=' + (img.date || 0), alt: img.nom, loading: 'lazy' })),
+      el('div', { class: 'infos' },
+        el('div', { class: 'nom', text: img.nom }),
+        el('div', { style: 'font-size:12px;opacity:.7', text: ko }),
+        el('div', { class: 'code', title: 'Code à utiliser dans le jeu', text: img.code }),
+        el('div', { class: 'actions' },
+          el('button', { onclick: () => copier(img.code, 'Code jeu'), text: 'Copier le code jeu' }),
+          el('button', { onclick: () => copier(lien, 'Lien'), text: 'Copier le lien' }),
+          el('button', { class: 'rouge', onclick: () => supprimerImage(d.nom, img.nom), text: 'Supprimer' }))));
+  }));
+}
+
+async function supprimerImage(dossier, fichier) {
+  if (!confirm('Supprimer « ' + fichier + ' » ?\nLes affiches qui l\'utilisent deviendront vides.')) return;
+  try { await api('/api/supprimer', { dossier, fichier }); toast('Image supprimée'); charger(); }
+  catch (e) { toast(e.message, true); }
+}
+
+$('supprDossier').onclick = async () => {
+  const d = donnees.dossiers.find(x => x.nom === courant);
+  const n = d ? d.images.length : 0;
+  if (!confirm('Supprimer le dossier « ' + courant + ' » et ses ' + n + ' image(s) ?')) return;
+  try { await api('/api/supprimer', { dossier: courant }); toast('Dossier supprimé'); courant = 'general'; charger(); }
+  catch (e) { toast(e.message, true); }
+};
+
+$('creer').onclick = async () => {
+  const nom = $('nomDossier').value.trim();
+  if (!nom) return;
+  try {
+    const r = await api('/api/dossier', { nom });
+    $('nomDossier').value = '';
+    courant = r.nom;
+    toast('Dossier « ' + r.nom + ' » créé');
+    charger();
+  } catch (e) { toast(e.message, true); }
+};
+$('nomDossier').addEventListener('keydown', e => { if (e.key === 'Enter') $('creer').click(); });
+
+function envoyer(fichier) {
+  return new Promise((resolve, reject) => {
+    const q = new URLSearchParams({ dossier: courant, nom: fichier.name, remplacer: $('remplacer').checked ? '1' : '0' });
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/envoi?' + q);
+    x.setRequestHeader('X-Affiches', '1');
+    x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = e => { if (e.lengthComputable) $('progres').value = e.loaded / e.total * 100; };
+    x.onload = () => {
+      let j = {};
+      try { j = JSON.parse(x.responseText); } catch {}
+      if (x.status === 401) { location.href = '/'; return; }
+      x.status === 200 ? resolve(j) : reject(new Error(fichier.name + ' : ' + (j.erreur || 'erreur ' + x.status)));
+    };
+    x.onerror = () => reject(new Error(fichier.name + ' : connexion perdue'));
+    x.send(fichier);
+  });
+}
+
+async function envoyerTout(fichiers) {
+  if (!fichiers.length) return;
+  $('progres').style.display = 'block';
+  let dernier = null;
+  for (const f of fichiers) {
+    $('progres').value = 0;
+    try { dernier = await envoyer(f); }
+    catch (e) { toast(e.message, true); }
+  }
+  $('progres').style.display = 'none';
+  $('fichier').value = '';
+  await charger();
+  if (dernier) {
+    copier(dernier.code, 'Image importée — code jeu');
+  }
+}
+
+const depot = $('depot');
+depot.onclick = () => $('fichier').click();
+$('fichier').onchange = e => envoyerTout([...e.target.files]);
+['dragenter', 'dragover'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.add('survol'); }));
+['dragleave', 'drop'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.remove('survol'); }));
+depot.addEventListener('drop', e => envoyerTout([...e.dataTransfer.files].filter(f => /image\/(png|jpeg)/.test(f.type))));
+
+charger();
+</script>
+</body>
+</html>

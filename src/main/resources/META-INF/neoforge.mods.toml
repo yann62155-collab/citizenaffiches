@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "citizenaffiches"
+version = "1.1.0"
+displayName = "Citizen Affiches"
+authors = "Ishawakiii"
+description = '''
+Affiches murales pour le serveur RP Citizen.
+Regardez une affiche de près pour la lire en grand, reculez d'un bloc pour la ranger.
+'''
+
+[[dependencies.citizenaffiches]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.215,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizenaffiches]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
