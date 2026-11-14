@@ -51,8 +51,8 @@ public final class AfficheConfig {
                 .define("motDePasse", "2007");
         SITE_ADRESSE_PUBLIQUE = s
                 .comment("Adresse (IP ou domaine, sans port) à laquelle les joueurs téléchargent les images.",
-                         "Vide = la même adresse que celle utilisée pour se connecter au serveur Minecraft (recommandé).")
-                .define("adressePublique", "");
+                         "Vide = la même adresse que celle utilisée pour se connecter au serveur Minecraft.")
+                .define("adressePublique", "mc312.boxtoplay.com");
         SITE_TAILLE_MAX_MO = s
                 .comment("Taille maximale d'une image importée, en Mo.")
                 .defineInRange("tailleMaxMo", 8, 1, 50);
