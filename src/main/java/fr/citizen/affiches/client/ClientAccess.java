@@ -1,6 +1,9 @@
 package fr.citizen.affiches.client;
 
 import fr.citizen.affiches.block.AfficheBlockEntity;
+import fr.citizen.affiches.network.ImageChunkPayload;
+import fr.citizen.affiches.network.RequestImagePayload;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.core.BlockPos;
@@ -28,6 +31,16 @@ public final class ClientAccess {
     }
 
     // ---------- Site des affiches ----------
+
+    public static void requestSiteImage(String path) {
+        if (Minecraft.getInstance().getConnection() != null) {
+            PacketDistributor.sendToServer(new RequestImagePayload(path));
+        }
+    }
+
+    public static void onImageChunk(ImageChunkPayload p) {
+        ImageCache.onSiteChunk(p.path(), p.index(), p.total(), p.data(), p.error());
+    }
 
     public static void onSiteInfo(int port, String publicHost) {
         sitePort = port;

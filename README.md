@@ -6,7 +6,7 @@ Affiches murales pour le serveur RP Citizen.
 ```
 ./gradlew build        (Windows : gradlew.bat build)
 ```
-Le JAR sort dans `build/libs/citizenaffiches-1.2.0.jar`. À installer **sur le serveur ET chez les joueurs**.
+Le JAR sort dans `build/libs/citizenaffiches-1.2.1.jar`. À installer **sur le serveur ET chez les joueurs**.
 
 ## En jeu
 - **Craft** : `ficelle · papier · ficelle` / `papier · papier · papier` → 2 affiches vierges.
@@ -54,8 +54,9 @@ Le site démarre tout seul avec le serveur : **http://mc312.boxtoplay.com:30089*
 - En jeu, l'éditeur (clic droit sur une affiche) liste les images du site, marquées `[dossier]`.
 - 5 mauvais mots de passe = blocage 10 minutes pour cette adresse IP.
 
-⚠ Le port **30089** doit être ouvert/attribué chez BoxToPlay. Les jeux des joueurs téléchargent les images
-depuis `adressePublique` (par défaut `mc312.boxtoplay.com`, modifiable dans la config serveur si le serveur change).
+Les images du site (`site:…`) sont envoyées aux joueurs **par la connexion Minecraft** : les joueurs
+n'ont pas besoin d'accéder au port 30089. Ce port ne sert qu'au site d'administration
+(il doit être ouvert chez BoxToPlay pour que vous puissiez ouvrir le site dans votre navigateur).
 
 ## Ajouter des images (autres façons)
 1. **Dans le mod** : déposer un PNG dans `src/main/resources/assets/citizenaffiches/textures/affiches/`

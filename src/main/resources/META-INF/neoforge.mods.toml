@@ -4,7 +4,7 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "citizenaffiches"
-version = "1.2.0"
+version = "1.2.1"
 displayName = "Citizen Affiches"
 authors = "Ishawakiii"
 description = '''

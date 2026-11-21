@@ -146,6 +146,9 @@ public class AfficheEditScreen extends Screen {
                     ? Component.translatable("screen.citizenaffiches.chargement")
                     : Component.translatable("screen.citizenaffiches.introuvable");
             g.drawCenteredString(font, msg, px + pw / 2, py + ph / 2, PARCHMENT);
+            if (!img.error().isEmpty()) {
+                g.drawCenteredString(font, Component.literal(img.error()), px + pw / 2, py + ph / 2 + 12, 0xFFD08070);
+            }
             return;
         }
         double scale = Math.min(pw / (double) img.width(), ph / (double) img.height());

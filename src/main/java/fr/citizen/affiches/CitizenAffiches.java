@@ -41,6 +41,8 @@ public final class CitizenAffiches {
         // Site d'import des images (port 30089 par défaut)
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> AfficheWebServer.start());
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent event) -> AfficheWebServer.stop());
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) ->
+                fr.citizen.affiches.network.RequestImagePayload.forget(event.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
             // Les joueurs sans le mod (ex. console via Geyser) ne reçoivent rien.
             if (event.getEntity() instanceof ServerPlayer player && player.connection.hasChannel(SiteInfoPayload.TYPE)) {
