@@ -111,7 +111,10 @@ public final class AfficheViewer {
             String txt = img.status() == ImageCache.Status.LOADING
                     ? "Chargement de l'affiche…"
                     : "Image introuvable : " + AfficheImages.displayName(shownImage);
-            g.drawCenteredString(mc.font, Component.literal(txt), sw / 2, sh / 2 - 4, argb(a, 0xE8D9B0));
+            g.drawCenteredString(mc.font, Component.literal(txt), sw / 2, sh / 2 - 8, argb(a, 0xE8D9B0));
+            if (!img.error().isEmpty()) {
+                g.drawCenteredString(mc.font, Component.literal(img.error()), sw / 2, sh / 2 + 6, argb(a * 0.8F, 0xD08070));
+            }
             return;
         }
 

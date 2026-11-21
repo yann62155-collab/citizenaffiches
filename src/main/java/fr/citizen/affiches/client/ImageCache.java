@@ -40,11 +40,18 @@ public final class ImageCache {
 
     public enum Status { LOADING, READY, FAILED }
 
-    public record Entry(Status status, @Nullable ResourceLocation texture, int width, int height) {
-        static final Entry LOADING = new Entry(Status.LOADING, null, 0, 0);
-        static final Entry FAILED = new Entry(Status.FAILED, null, 0, 0);
+    public record Entry(Status status, @Nullable ResourceLocation texture, int width, int height, String error) {
+        static final Entry LOADING = new Entry(Status.LOADING, null, 0, 0, "");
+        static final Entry FAILED = new Entry(Status.FAILED, null, 0, 0, "");
+        static Entry failed(String why) { return new Entry(Status.FAILED, null, 0, 0, why == null ? "" : why); }
+        Entry(Status status, @Nullable ResourceLocation texture, int width, int height) {
+            this(status, texture, width, height, "");
+        }
         public boolean ready() { return status == Status.READY; }
     }
+
+    /** Morceaux reçus pour les images du site, en attendant d'avoir l'image complète. */
+    private static final Map<String, byte[][]> PARTS = new ConcurrentHashMap<>();
 
     private static final Map<String, Entry> CACHE = new ConcurrentHashMap<>();
     private static HttpClient http;
@@ -57,10 +64,10 @@ public final class ImageCache {
         Entry e = CACHE.get(key);
         if (e != null) return e;
         if (AfficheImages.isSite(key)) {
-            String base = ClientAccess.siteBaseUrl();
-            if (base == null) return Entry.LOADING; // en attente des infos du serveur
+            // Image du site : demandée au serveur par la connexion Minecraft (pas besoin du port du site).
+            if (Minecraft.getInstance().getConnection() == null) return Entry.LOADING;
             CACHE.put(key, Entry.LOADING);
-            downloadAsync(key, base + "/i/" + AfficheImages.sitePath(key));
+            ClientAccess.requestSiteImage(AfficheImages.sitePath(key));
             return CACHE.get(key);
         }
         CACHE.put(key, Entry.LOADING);
@@ -85,6 +92,7 @@ public final class ImageCache {
     /** Oublie toutes les images téléchargées (déconnexion) : les affiches modifiées seront relues. */
     public static void clearDownloaded() {
         Minecraft mc = Minecraft.getInstance();
+        PARTS.clear();
         CACHE.entrySet().removeIf(en -> {
             String k = en.getKey();
             if (!AfficheImages.isUrl(k) && !AfficheImages.isSite(k)) return false;
@@ -138,11 +146,15 @@ public final class ImageCache {
                 return img;
             } catch (Exception ex) {
                 LOGGER.warn("[Affiches] Téléchargement impossible de {} : {}", url, ex.toString());
+                String why = ex.getMessage() == null || ex.getMessage().isBlank() ? ex.getClass().getSimpleName() : ex.getMessage();
+                Minecraft.getInstance().execute(() -> {
+                    if (CACHE.get(cacheKey) == Entry.LOADING) CACHE.put(cacheKey, Entry.failed("Téléchargement impossible (" + why + ")"));
+                });
                 return null;
             }
         }, Util.backgroundExecutor()).thenAccept(img -> Minecraft.getInstance().execute(() -> {
             if (img == null) {
-                CACHE.put(cacheKey, Entry.FAILED);
+                if (CACHE.get(cacheKey) == Entry.LOADING) CACHE.put(cacheKey, Entry.failed("Téléchargement impossible"));
                 return;
             }
             if (CACHE.get(cacheKey) != Entry.LOADING) { // cache vidé entre-temps
@@ -154,6 +166,56 @@ public final class ImageCache {
             int w = img.getWidth(), h = img.getHeight();
             Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(img));
             CACHE.put(cacheKey, new Entry(Status.READY, id, w, h));
+        }));
+    }
+
+    // ------------------------------------------------------------------ images du site (par le jeu)
+
+    /** Reçoit un morceau envoyé par le serveur ; décode l'image quand tous les morceaux sont là. */
+    public static void onSiteChunk(String path, int index, int total, byte[] data, String error) {
+        String key = AfficheImages.SITE_PREFIX + path;
+        if (CACHE.get(key) != Entry.LOADING) return; // pas demandée, ou déjà traitée
+        if (total <= 0) {
+            PARTS.remove(key);
+            CACHE.put(key, Entry.failed(error.isEmpty() ? "Image introuvable sur le serveur" : error));
+            return;
+        }
+        if (total > 64 || index < 0 || index >= total) return;
+        byte[][] parts = PARTS.computeIfAbsent(key, k -> new byte[total][]);
+        if (parts.length != total) return;
+        parts[index] = data;
+        for (byte[] p : parts) if (p == null) return; // il en manque encore
+        PARTS.remove(key);
+
+        ByteArrayOutputStream all = new ByteArrayOutputStream();
+        for (byte[] p : parts) all.writeBytes(p);
+        byte[] bytes = all.toByteArray();
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                NativeImage img = NativeImage.read(new ByteArrayInputStream(toPng(bytes)));
+                if (img.getWidth() > MAX_SIDE || img.getHeight() > MAX_SIDE) {
+                    img.close();
+                    return null;
+                }
+                return img;
+            } catch (Exception ex) {
+                LOGGER.warn("[Affiches] Image {} illisible : {}", path, ex.toString());
+                return null;
+            }
+        }, Util.backgroundExecutor()).thenAccept(img -> Minecraft.getInstance().execute(() -> {
+            if (CACHE.get(key) != Entry.LOADING) {
+                if (img != null) img.close();
+                return;
+            }
+            if (img == null) {
+                CACHE.put(key, Entry.failed("Image illisible"));
+                return;
+            }
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CitizenAffiches.MODID,
+                    "web/" + UUID.nameUUIDFromBytes(key.getBytes()).toString());
+            int w = img.getWidth(), h = img.getHeight();
+            Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(img));
+            CACHE.put(key, new Entry(Status.READY, id, w, h));
         }));
     }
 
