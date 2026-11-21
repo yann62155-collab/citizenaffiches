@@ -6,6 +6,8 @@ import fr.citizen.affiches.client.ClientAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -102,6 +104,16 @@ public class AfficheBlock extends HorizontalDirectionalBlock implements EntityBl
         }
         return player.hasPermissions(AfficheConfig.NIVEAU_PERMISSION.get())
                 ? InteractionResult.CONSUME : InteractionResult.PASS;
+    }
+
+    /** Retient qui a posé l'affiche : ce joueur pourra y mettre ses propres images. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && placer instanceof Player player
+                && level.getBlockEntity(pos) instanceof AfficheBlockEntity be) {
+            be.setOwner(player.getUUID());
+        }
     }
 
     @Nullable

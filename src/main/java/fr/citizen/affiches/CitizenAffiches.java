@@ -1,6 +1,7 @@
 package fr.citizen.affiches;
 
 import fr.citizen.affiches.command.AfficheCommand;
+import fr.citizen.affiches.command.ImagesCommand;
 import fr.citizen.affiches.network.ModNetwork;
 import fr.citizen.affiches.network.SiteInfoPayload;
 import fr.citizen.affiches.web.AfficheWebServer;
@@ -32,8 +33,10 @@ public final class CitizenAffiches {
         modBus.addListener(ModNetwork::register);
         modBus.addListener(CitizenAffiches::addToCreativeTabs);
 
-        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
-                AfficheCommand.register(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> {
+            AfficheCommand.register(event.getDispatcher());
+            ImagesCommand.register(event.getDispatcher());
+        });
 
         // Site d'import des images (port 30089 par défaut)
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> AfficheWebServer.start());

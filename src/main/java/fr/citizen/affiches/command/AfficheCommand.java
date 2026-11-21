@@ -9,6 +9,7 @@ import fr.citizen.affiches.AfficheConfig;
 import fr.citizen.affiches.AfficheImages;
 import fr.citizen.affiches.ModRegistry;
 import fr.citizen.affiches.block.AfficheBlockEntity;
+import fr.citizen.affiches.web.ImageStore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -25,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 
 /**
- * /affiche image &lt;image|url&gt;   — imprime l'image sur l'affiche regardée
+ * /affiche image &lt;image|url&gt;   — imprime l'image sur l'affiche regardée (joueurs : leurs affiches, leurs images)
  * /affiche effacer               — vide l'affiche regardée
  * /affiche info                  — affiche l'image de l'affiche regardée
  * /affiche donner &lt;joueurs&gt; &lt;nombre&gt; &lt;image|url&gt; — donne des affiches déjà imprimées
@@ -37,8 +38,9 @@ public final class AfficheCommand {
     private static final String PREFIX = "[Affiches] ";
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        // Accessible à tous : les droits sont vérifiés dans applyImage
+        // (opérateurs : tout ; joueurs : leurs affiches + leurs images importées).
         dispatcher.register(Commands.literal("affiche")
-                .requires(src -> src.hasPermission(AfficheConfig.NIVEAU_PERMISSION.get()))
                 .then(Commands.literal("image")
                         .then(Commands.argument("image", StringArgumentType.greedyString())
                                 .executes(ctx -> setLooked(ctx, StringArgumentType.getString(ctx, "image")))))
@@ -47,6 +49,7 @@ public final class AfficheCommand {
                 .then(Commands.literal("info")
                         .executes(AfficheCommand::info))
                 .then(Commands.literal("donner")
+                        .requires(src -> src.hasPermission(AfficheConfig.NIVEAU_PERMISSION.get()))
                         .then(Commands.argument("joueurs", EntityArgument.players())
                                 .then(Commands.argument("nombre", IntegerArgumentType.integer(1, 64))
                                         .then(Commands.argument("image", StringArgumentType.greedyString())
@@ -120,19 +123,45 @@ public final class AfficheCommand {
         return key;
     }
 
-    /** Point commun commande / éditeur : vérifie la permission et imprime l'image. */
+    /** Nom du dossier d'un joueur sur le site : son pseudo en minuscules. */
+    public static String playerFolder(ServerPlayer player) {
+        return ImageStore.sanitizeFolder(player.getGameProfile().getName());
+    }
+
+    /** Point commun commande / éditeur : vérifie les droits et imprime l'image. */
     public static boolean applyImage(ServerPlayer player, BlockPos pos, String raw) {
         CommandSourceStack source = player.createCommandSourceStack();
-        if (!player.hasPermissions(AfficheConfig.NIVEAU_PERMISSION.get())) {
-            source.sendFailure(Component.literal(PREFIX + "Vous n'avez pas la permission de modifier les affiches."));
-            return false;
-        }
         if (!player.level().isLoaded(pos)
                 || !(player.level().getBlockEntity(pos) instanceof AfficheBlockEntity be)) {
             return false;
         }
         String key = validate(source, raw);
         if (key == null) return false;
+
+        boolean op = player.hasPermissions(AfficheConfig.NIVEAU_PERMISSION.get());
+        if (!op) {
+            if (!AfficheConfig.IMPORT_JOUEURS.get()) {
+                source.sendFailure(Component.literal(PREFIX + "Seul le Conseil royal peut modifier les affiches."));
+                return false;
+            }
+            if (be.getOwner() == null || !be.getOwner().equals(player.getUUID())) {
+                source.sendFailure(Component.literal(PREFIX + "Vous ne pouvez modifier que les affiches que vous avez posées."));
+                return false;
+            }
+            String own = AfficheImages.SITE_PREFIX + playerFolder(player) + "/";
+            if (!key.isEmpty() && !key.startsWith(own)) {
+                source.sendFailure(Component.literal(PREFIX + "Vous ne pouvez utiliser que vos propres images. "
+                        + "Importez-en une avec /images import \"lien de l'image\"."));
+                return false;
+            }
+            if (!key.isEmpty()) {
+                java.nio.file.Path file = ImageStore.resolve(AfficheImages.sitePath(key));
+                if (file == null || !java.nio.file.Files.isRegularFile(file)) {
+                    source.sendFailure(Component.literal(PREFIX + "Cette image n'existe pas. Tapez /images liste pour voir les vôtres."));
+                    return false;
+                }
+            }
+        }
         be.setImage(key);
         player.sendSystemMessage(Component.literal(PREFIX + (key.isEmpty()
                 ? "Affiche effacée."

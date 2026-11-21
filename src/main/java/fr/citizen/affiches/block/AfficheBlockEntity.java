@@ -12,11 +12,16 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 public class AfficheBlockEntity extends BlockEntity {
 
     private static final String TAG_IMAGE = "image";
+    private static final String TAG_OWNER = "proprietaire";
 
     private String image = "";
+    /** Joueur qui a posé l'affiche (null pour les affiches posées avant la 1.2). */
+    @Nullable private UUID owner;
 
     public AfficheBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistry.AFFICHE_BE.get(), pos, state);
@@ -39,18 +44,30 @@ public class AfficheBlockEntity extends BlockEntity {
         }
     }
 
+    @Nullable
+    public UUID getOwner() {
+        return owner;
+    }
+
+    public void setOwner(@Nullable UUID owner) {
+        this.owner = owner;
+        setChanged();
+    }
+
     // ---------- Sauvegarde ----------
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (!image.isEmpty()) tag.putString(TAG_IMAGE, image);
+        if (owner != null) tag.putUUID(TAG_OWNER, owner);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         image = tag.getString(TAG_IMAGE);
+        owner = tag.hasUUID(TAG_OWNER) ? tag.getUUID(TAG_OWNER) : null;
     }
 
     // ---------- Synchronisation client ----------
