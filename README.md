@@ -6,7 +6,7 @@ Affiches murales pour le serveur RP Citizen.
 ```
 ./gradlew build        (Windows : gradlew.bat build)
 ```
-Le JAR sort dans `build/libs/citizenaffiches-1.1.0.jar`. À installer **sur le serveur ET chez les joueurs**.
+Le JAR sort dans `build/libs/citizenaffiches-1.2.0.jar`. À installer **sur le serveur ET chez les joueurs**.
 
 ## En jeu
 - **Craft** : `ficelle · papier · ficelle` / `papier · papier · papier` → 2 affiches vierges.
@@ -18,6 +18,21 @@ Le JAR sort dans `build/libs/citizenaffiches-1.1.0.jar`. À installer **sur le s
   → autant de copies. L'originale est rendue.
 - Une affiche cassée garde son image (on peut la déplacer).
 
+## Images des joueurs
+Tout joueur peut importer ses propres images :
+```
+/images import "https://lien-direct-vers-l-image.png"
+```
+- Le serveur télécharge **uniquement des images** (PNG, JPG, GIF, BMP) : le type annoncé par le site
+  et la signature réelle du fichier sont vérifiés, puis l'image est réenregistrée en PNG.
+  Les liens vers une page web, un autre type de fichier ou une adresse locale/privée sont refusés.
+- L'image est rangée sur le site dans un dossier au nom du joueur (ex. `ishawakiii`).
+- Le joueur reçoit la commande prête à l'emploi : cliquer la met dans le chat, `[Copier]` la copie.
+- Un joueur peut mettre **ses** images sur les affiches **qu'il a posées** (pas celles des autres).
+  Les affiches posées avant la version 1.2 n'ont pas de propriétaire : seul le Conseil peut les modifier.
+- `/images liste` : ses images avec la commande cliquable — `/images supprimer <image>` : en supprimer une.
+- Limites (config `[joueurs]`) : 20 images par joueur, 30 s entre deux imports.
+
 ## Commandes (op niveau 2 par défaut)
 | Commande | Effet |
 |---|---|
@@ -25,6 +40,7 @@ Le JAR sort dans `build/libs/citizenaffiches-1.1.0.jar`. À installer **sur le s
 | `/affiche effacer` | vide l'affiche regardée |
 | `/affiche info` | indique l'image de l'affiche regardée |
 | `/affiche donner <joueurs> <nombre> <nom ou URL>` | donne des affiches déjà imprimées |
+| `/images import "lien"` · `/images liste` · `/images supprimer <image>` | tous les joueurs (voir plus haut) |
 
 ## Site des affiches (port 30089)
 Le site démarre tout seul avec le serveur : **http://mc312.boxtoplay.com:30089**

@@ -16,6 +16,9 @@ public final class AfficheConfig {
     public static final ModConfigSpec.ConfigValue<String> SITE_MOT_DE_PASSE;
     public static final ModConfigSpec.ConfigValue<String> SITE_ADRESSE_PUBLIQUE;
     public static final ModConfigSpec.IntValue SITE_TAILLE_MAX_MO;
+    public static final ModConfigSpec.BooleanValue IMPORT_JOUEURS;
+    public static final ModConfigSpec.IntValue IMPORT_MAX_IMAGES;
+    public static final ModConfigSpec.IntValue IMPORT_DELAI;
 
     // ---------- CLIENT (config/citizenaffiches-client.toml) ----------
     public static final ModConfigSpec CLIENT_SPEC;
@@ -56,6 +59,18 @@ public final class AfficheConfig {
         SITE_TAILLE_MAX_MO = s
                 .comment("Taille maximale d'une image importée, en Mo.")
                 .defineInRange("tailleMaxMo", 8, 1, 50);
+        s.pop();
+
+        s.push("joueurs");
+        IMPORT_JOUEURS = s
+                .comment("Autoriser les joueurs à importer leurs images avec /images import \"lien\".")
+                .define("importActif", true);
+        IMPORT_MAX_IMAGES = s
+                .comment("Nombre maximum d'images dans le dossier d'un joueur (les opérateurs ne sont pas limités).")
+                .defineInRange("maxImagesParJoueur", 20, 1, 1000);
+        IMPORT_DELAI = s
+                .comment("Délai en secondes entre deux imports d'un même joueur.")
+                .defineInRange("delaiSecondes", 30, 0, 3600);
         s.pop();
         SERVER_SPEC = s.build();
 
