@@ -6,13 +6,12 @@ Affiches murales pour le serveur RP Citizen.
 ```
 ./gradlew build        (Windows : gradlew.bat build)
 ```
-Le JAR sort dans `build/libs/citizenaffiches-1.2.1.jar`. À installer **sur le serveur ET chez les joueurs**.
+Le JAR sort dans `build/libs/citizenaffiches-1.3.0.jar`. À installer **sur le serveur ET chez les joueurs**.
 
 ## En jeu
 - **Craft** : `ficelle · papier · ficelle` / `papier · papier · papier` → 2 affiches vierges.
 - **Pose** : uniquement sur la face d'un bloc plein (mur, à côté d'une porte…). Elle tombe si le mur disparaît.
-- **Lecture** : regarder l'affiche à moins de 2,5 blocs → l'image s'ouvre en grand.
-  Reculer d'**1 bloc** → elle se range. Pour la relire, détourner le regard puis la regarder à nouveau.
+- **Lecture** : l'image se voit directement sur le mur, dans le cadre de l'affiche. Rien ne s'ouvre à l'écran.
 - **Imprimer (opérateurs)** : clic droit main vide sur l'affiche → éditeur avec la liste des images + champ pour une URL.
 - **Recopier (joueurs)** : 1 affiche imprimée + 1 colorant noir (ou poche d'encre) + 1 à 7 affiches vierges
   → autant de copies. L'originale est rendue.
@@ -71,4 +70,3 @@ Fournies : `avis_recherche`, `decret_royal`, `taverne`.
 ## Configuration
 - `serverconfig/citizenaffiches-server.toml` (dans le monde) : `niveauPermission`, `autoriserUrl`,
   section `[site]` : `actif`, `port`, `identifiant`, `motDePasse`, `adressePublique`, `tailleMaxMo`
-- `config/citizenaffiches-client.toml` (chaque joueur) : `distanceOuverture`, `distanceRecul`, `tailleEcran`, `texteAide`

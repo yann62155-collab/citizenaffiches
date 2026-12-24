@@ -26,7 +26,6 @@ public final class ClientAccess {
         if (mc.level != null && mc.level.getBlockEntity(pos) instanceof AfficheBlockEntity be) {
             current = be.getImage();
         }
-        AfficheViewer.forceClose();
         mc.setScreen(new AfficheEditScreen(pos, current));
     }
 

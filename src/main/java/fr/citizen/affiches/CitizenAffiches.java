@@ -28,7 +28,6 @@ public final class CitizenAffiches {
         ModRegistry.register(modBus);
 
         container.registerConfig(ModConfig.Type.SERVER, AfficheConfig.SERVER_SPEC);
-        container.registerConfig(ModConfig.Type.CLIENT, AfficheConfig.CLIENT_SPEC);
 
         modBus.addListener(ModNetwork::register);
         modBus.addListener(CitizenAffiches::addToCreativeTabs);

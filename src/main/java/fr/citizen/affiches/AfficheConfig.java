@@ -20,13 +20,6 @@ public final class AfficheConfig {
     public static final ModConfigSpec.IntValue IMPORT_MAX_IMAGES;
     public static final ModConfigSpec.IntValue IMPORT_DELAI;
 
-    // ---------- CLIENT (config/citizenaffiches-client.toml) ----------
-    public static final ModConfigSpec CLIENT_SPEC;
-    public static final ModConfigSpec.DoubleValue DISTANCE_OUVERTURE;
-    public static final ModConfigSpec.DoubleValue DISTANCE_RECUL;
-    public static final ModConfigSpec.DoubleValue TAILLE_ECRAN;
-    public static final ModConfigSpec.BooleanValue TEXTE_AIDE;
-
     static {
         ModConfigSpec.Builder s = new ModConfigSpec.Builder();
         s.push("affiches");
@@ -73,22 +66,5 @@ public final class AfficheConfig {
                 .defineInRange("delaiSecondes", 30, 0, 3600);
         s.pop();
         SERVER_SPEC = s.build();
-
-        ModConfigSpec.Builder c = new ModConfigSpec.Builder();
-        c.push("affichage");
-        DISTANCE_OUVERTURE = c
-                .comment("Distance maximale (en blocs, depuis les yeux) pour que l'affiche s'ouvre quand on la regarde.")
-                .defineInRange("distanceOuverture", 2.5D, 1.0D, 6.0D);
-        DISTANCE_RECUL = c
-                .comment("De combien de blocs il faut reculer pour que l'affiche se range.")
-                .defineInRange("distanceRecul", 1.0D, 0.25D, 4.0D);
-        TAILLE_ECRAN = c
-                .comment("Part de la hauteur de l'écran occupée par l'image (0.3 à 1.0).")
-                .defineInRange("tailleEcran", 0.8D, 0.3D, 1.0D);
-        TEXTE_AIDE = c
-                .comment("Afficher « Reculez pour ranger l'affiche » sous l'image.")
-                .define("texteAide", true);
-        c.pop();
-        CLIENT_SPEC = c.build();
     }
 }

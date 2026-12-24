@@ -11,10 +11,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 public final class ClientEvents {
 
@@ -37,12 +35,6 @@ public final class ClientEvents {
         }
 
         @SubscribeEvent
-        public static void registerLayers(RegisterGuiLayersEvent event) {
-            event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(CitizenAffiches.MODID, "lecture_affiche"),
-                    AfficheViewer::render);
-        }
-
-        @SubscribeEvent
         public static void registerReload(RegisterClientReloadListenersEvent event) {
             event.registerReloadListener((ResourceManagerReloadListener) rm -> ImageCache.clearResources());
         }
@@ -51,11 +43,6 @@ public final class ClientEvents {
     /** Événements de jeu. */
     @EventBusSubscriber(modid = CitizenAffiches.MODID, value = Dist.CLIENT)
     public static final class GameBus {
-
-        @SubscribeEvent
-        public static void onClientTick(ClientTickEvent.Post event) {
-            AfficheViewer.tick();
-        }
 
         @SubscribeEvent
         public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
