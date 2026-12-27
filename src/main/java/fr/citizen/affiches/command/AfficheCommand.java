@@ -9,6 +9,7 @@ import fr.citizen.affiches.AfficheConfig;
 import fr.citizen.affiches.AfficheImages;
 import fr.citizen.affiches.ModRegistry;
 import fr.citizen.affiches.block.AfficheBlockEntity;
+import fr.citizen.affiches.block.TableauBlockEntity;
 import fr.citizen.affiches.web.ImageStore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -140,6 +141,11 @@ public final class AfficheCommand {
 
         boolean op = player.hasPermissions(AfficheConfig.NIVEAU_PERMISSION.get());
         if (!op) {
+            if (be instanceof TableauBlockEntity) {
+                source.sendFailure(Component.literal(PREFIX + "Sur un tableau, accrochez une affiche déjà imprimée. "
+                        + "Clic droit main vide pour décrocher la vôtre."));
+                return false;
+            }
             if (!AfficheConfig.IMPORT_JOUEURS.get()) {
                 source.sendFailure(Component.literal(PREFIX + "Seul le Conseil royal peut modifier les affiches."));
                 return false;
@@ -162,6 +168,7 @@ public final class AfficheCommand {
                 }
             }
         }
+        if (be instanceof TableauBlockEntity) be.setOwner(key.isEmpty() ? null : player.getUUID());
         be.setImage(key);
         player.sendSystemMessage(Component.literal(PREFIX + (key.isEmpty()
                 ? "Affiche effacée."

@@ -32,6 +32,7 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModRegistry.AFFICHE_BE.get(), AfficheRenderer::new);
+            event.registerBlockEntityRenderer(ModRegistry.TABLEAU_BE.get(), AfficheRenderer::new);
         }
 
         @SubscribeEvent

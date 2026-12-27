@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_panneau"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "col": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_gauche"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "col": "3"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_droite"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "row": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_bas"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "row": "2"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_haut"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_panneau",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "col": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_gauche",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "col": "3"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_droite",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "row": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_bas",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "row": "2"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_haut",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_panneau",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "col": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_gauche",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "col": "3"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_droite",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "row": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_bas",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "row": "2"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_haut",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_panneau",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "col": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_gauche",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "col": "3"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_droite",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "row": "0"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_bas",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "row": "2"
+      },
+      "apply": {
+        "model": "citizenaffiches:block/tableau_haut",
+        "y": 270
+      }
+    }
+  ]
+}

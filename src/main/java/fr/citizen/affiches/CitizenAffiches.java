@@ -54,6 +54,7 @@ public final class CitizenAffiches {
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModRegistry.AFFICHE_ITEM.get());
+            event.accept(ModRegistry.TABLEAU_ITEM.get());
         }
     }
 }

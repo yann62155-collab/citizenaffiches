@@ -3,11 +3,14 @@ package fr.citizen.affiches;
 import com.mojang.serialization.Codec;
 import fr.citizen.affiches.block.AfficheBlock;
 import fr.citizen.affiches.block.AfficheBlockEntity;
+import fr.citizen.affiches.block.TableauBlock;
+import fr.citizen.affiches.block.TableauBlockEntity;
 import fr.citizen.affiches.item.AfficheItem;
 import fr.citizen.affiches.recipe.CopieAfficheRecipe;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -54,10 +57,28 @@ public final class ModRegistry {
     public static final DeferredItem<AfficheItem> AFFICHE_ITEM = ITEMS.register("affiche",
             () -> new AfficheItem(AFFICHE_BLOCK.get(), new Item.Properties()));
 
+    /** Tableau d'affichage de 4 × 3 blocs (12 affiches). */
+    public static final DeferredBlock<TableauBlock> TABLEAU_BLOCK = BLOCKS.register("tableau_affiches",
+            () -> new TableauBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredItem<BlockItem> TABLEAU_ITEM = ITEMS.register("tableau_affiches",
+            () -> new BlockItem(TABLEAU_BLOCK.get(), new Item.Properties().stacksTo(16)));
+
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AfficheBlockEntity>> AFFICHE_BE =
             BLOCK_ENTITIES.register("affiche",
                     () -> BlockEntityType.Builder.of(AfficheBlockEntity::new, AFFICHE_BLOCK.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TableauBlockEntity>> TABLEAU_BE =
+            BLOCK_ENTITIES.register("tableau_affiches",
+                    () -> BlockEntityType.Builder.of(TableauBlockEntity::new, TABLEAU_BLOCK.get()).build(null));
 
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<CopieAfficheRecipe>> COPIE_AFFICHE =
             RECIPE_SERIALIZERS.register("copie_affiche",

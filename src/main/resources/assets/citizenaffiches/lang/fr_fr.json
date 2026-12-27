@@ -11,5 +11,10 @@
   "screen.citizenaffiches.invalide": "Nom d'image invalide",
   "screen.citizenaffiches.vide": "Affiche vierge",
   "screen.citizenaffiches.chargement": "Chargement…",
-  "screen.citizenaffiches.introuvable": "Image introuvable"
+  "screen.citizenaffiches.introuvable": "Image introuvable",
+  "block.citizenaffiches.tableau_affiches": "Tableau d'affichage",
+  "message.citizenaffiches.tableau_place": "Il faut 4 blocs de large et 3 de haut de libres.",
+  "message.citizenaffiches.tableau_vierge": "Seule une affiche imprimée peut être accrochée.",
+  "message.citizenaffiches.tableau_occupe": "Il y a déjà une affiche ici.",
+  "message.citizenaffiches.tableau_interdit": "Cette affiche n'est pas à vous."
 }

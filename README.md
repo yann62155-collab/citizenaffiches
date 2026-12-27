@@ -6,7 +6,7 @@ Affiches murales pour le serveur RP Citizen.
 ```
 ./gradlew build        (Windows : gradlew.bat build)
 ```
-Le JAR sort dans `build/libs/citizenaffiches-1.3.0.jar`. À installer **sur le serveur ET chez les joueurs**.
+Le JAR sort dans `build/libs/citizenaffiches-1.4.0.jar`. À installer **sur le serveur ET chez les joueurs**.
 
 ## En jeu
 - **Craft** : `ficelle · papier · ficelle` / `papier · papier · papier` → 2 affiches vierges.
@@ -15,6 +15,13 @@ Le JAR sort dans `build/libs/citizenaffiches-1.3.0.jar`. À installer **sur le s
 - **Imprimer (opérateurs)** : clic droit main vide sur l'affiche → éditeur avec la liste des images + champ pour une URL.
 - **Recopier (joueurs)** : 1 affiche imprimée + 1 colorant noir (ou poche d'encre) + 1 à 7 affiches vierges
   → autant de copies. L'originale est rendue.
+- **Tableau d'affichage** : 4 blocs de large × 3 de haut, 12 affiches (une par bloc).
+  Craft : `planche · planche · planche` / `planche · papier · planche` / `bâton · vide · bâton`.
+  Il se pose au sol ou contre un mur ; le bloc cliqué est sur la rangée du bas.
+  - Clic droit avec une affiche imprimée → accrochée dans la case visée.
+  - Clic droit main vide → décrochée, par celui qui l'a accrochée, celui qui a posé le tableau ou un opérateur.
+  - Opérateurs : clic droit main vide sur une case libre → éditeur d'image.
+  - Casser le tableau rend le tableau et toutes ses affiches.
 - Une affiche cassée garde son image (on peut la déplacer).
 
 ## Images des joueurs
